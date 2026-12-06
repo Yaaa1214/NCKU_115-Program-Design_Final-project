@@ -186,9 +186,11 @@ int main() {
             rowBox.render();
             colBox.render();
             doneBtn.render();
+            break;
         case Status::RUNNING:
             drawMap(mapRow, mapCol, pixelSize, screenWidth, screenHeight);
             drawSnake(snake, snakeLen, snakeTex, mapRow, mapCol, pixelSize, screenWidth, screenHeight);
+            break;
         default:
             break;
         }
