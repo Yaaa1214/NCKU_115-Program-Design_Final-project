@@ -1,11 +1,15 @@
 #define ENUMS_HPP 1
 
 enum class Dir : int {
-    UP,
-    DOWN,
-    LEFT,
-    RIGHT
+    UP = 1,
+    DOWN = 2,
+    LEFT = 4,
+    RIGHT = 8
 };
+
+constexpr int operator|(Dir d1, Dir d2) {
+    return ((int) d1) | ((int) d2);
+}
 
 enum class Kind : int {
     APPLE,
