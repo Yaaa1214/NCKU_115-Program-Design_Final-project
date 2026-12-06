@@ -3,10 +3,6 @@
 #include "raylib.h"
 #endif
 
-#ifndef ENUMS_HPP
-#include "enums.hpp"
-#endif
-
 class Button {
 public:
     std::string texFile;
