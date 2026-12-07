@@ -31,3 +31,10 @@ enum class Status : int {
     QUIT
     // ...
 };
+
+enum class mapObj : int {
+    EMPTY,
+    WALL,
+    SNAKE,
+    FOOD,
+};
