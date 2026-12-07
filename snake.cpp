@@ -187,8 +187,8 @@ int main() {
     Texture2D snakeTex[14], apple;
     Image image;
     for (int i = 0 ; i < 14 ; i ++) {
-        image = LoadImage(snakeImgFiles[i]);     // Loaded in CPU memory (RAM)
-        snakeTex[i] = LoadTextureFromImage(image);          // Image converted to texture, GPU memory (VRAM)
+        image = LoadImage(snakeImgFiles[i]);
+        snakeTex[i] = LoadTextureFromImage(image);
         UnloadImage(image);
     }
 
@@ -251,6 +251,12 @@ int main() {
             if (IsKeyDown(KEY_S) && snakeDir != Dir::UP) snakeDir = Dir::DOWN;
             if (IsKeyDown(KEY_D) && snakeDir != Dir::LEFT) snakeDir = Dir::RIGHT;
             break;
+        case Status::GAME_OVER:
+            if (map != nullptr) delete[] map;
+            map = nullptr;
+            if (snake != nullptr) delete[] snake;
+            snake = nullptr;
+            break;
         default:
             break;
         }
@@ -276,6 +282,9 @@ int main() {
             drawMap(mapRow, mapCol, pixelSize, screenWidth, screenHeight);
             drawSnake(snake, snakeLen, snakeTex, mapRow, mapCol, pixelSize, screenWidth, screenHeight);
             drawFood(food, apple, mapRow, mapCol, pixelSize, screenWidth, screenHeight);
+            break;
+        case Status::GAME_OVER:
+            DrawText("Game Over", 300, 200, 30, BLACK);
             break;
         default:
             break;
