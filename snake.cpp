@@ -171,7 +171,7 @@ int main() {
     textBox rowBox(375, 140, 2, true);
     textBox colBox(350, 85, 2, true);
     
-    SetConfigFlags(FLAG_WINDOW_HIGHDPI);
+    SetConfigFlags(FLAG_WINDOW_HIGHDPI | FLAG_WINDOW_RESIZABLE);
     InitWindow(screenWidth, screenHeight, "Snake Game");
     SetTargetFPS(60);
 
@@ -203,7 +203,13 @@ int main() {
     srand((unsigned int) time(NULL));
 
     while (!WindowShouldClose() && status != Status::QUIT) {
-        switch (status) {
+
+    // Toggle fullscreen
+    if (IsKeyPressed(KEY_F11) || IsKeyPressed(KEY_F)) {
+        ToggleBorderlessWindowed();
+    }
+
+    switch (status) {
         case Status::START:
             if (startBtn.handle()) status = Status::INPUT_GRID_SIZE;
             if (howToPlayBtn.handle()) status = Status::HOW_TO_PLAY;
