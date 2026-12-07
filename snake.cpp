@@ -40,7 +40,7 @@ void drawMap(int mapRow, int mapCol, int pixelSize, int screenWidth, int screenH
     }
 }
 
-// directionTo() and GetBodyTexture() are written by Claude 5.5 Sonnet and have been reviewed
+// directionTo() and GetBodyTexture() are written by Claude 5.5 Sonnet and have been modified by swanjeng.
 Dir DirectionTo(const SnakeSeg &center, const SnakeSeg &other) {
     if (other.x < center.x) return Dir::UP;
     if (other.x > center.x) return Dir::DOWN;

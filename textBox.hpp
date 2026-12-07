@@ -1,4 +1,4 @@
-// This file is modified from a Raylib example by Claude Sonnet 5.5 and is reviewed
+// This file is modified from a Raylib example by Claude Sonnet 5.5 and have been modified by swanjeng.
 #include <string>
 
 #ifndef RAYLIB_H
@@ -25,8 +25,8 @@ public:
         DrawRectangleLinesEx(bounds, 1, focused ? RED : DARKGRAY);
         DrawText(
             text.c_str(),
-            (int) bounds.x + 5,
-            (int) bounds.y + 8,
+            (int)bounds.x + 5,
+            (int)bounds.y + 8,
             40,
             focused ? MAROON : GRAY
         );
@@ -52,7 +52,7 @@ private:
     void appendTypedChars() {
         for (int key = GetCharPressed(); key > 0; key = GetCharPressed()) {
             if (text.size() < maxChars && isAcceptedChar(key)) {
-                text.push_back((char) (key));
+                text.push_back((char)(key));
             }
         }
     }
